@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living Room Tiles - CERA</title>
+
+    <link rel="stylesheet" href="../css/card.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <img src="../assets/images/B.png" alt="CERA Logo" class="logo">
+        <nav>
+ <a href="../index.html">Home</a>
+            <a href="/pages/bathroom-wall.html" class="active">Bathroom Tiles</a>
+            <a href="/pages/bedroom-tiles.html">Bedroom Tiles</a>
+            <a href="/pages/kitchen-wall.html">Kitchen Tiles</a>
+            <a href="/pages/outdoor-wall.html">outdoor Tiles</a>
+            <a href="/pages/livingroom.html">livingroom Tiles</a>
+            <a href="/pages/outdoor-wall.html">outdoor Tiles</a>
+            <a href="/pages/commercial-wall.html">commercial Tiles</a>
+            <a href="/pages/special-tiles.html">Special Tiles</a>
+            <a href="/comparision file (4)/comparision file/compare.html">Compare</a>
+            <a href="contact.html">Contact</a>
+            <a href="/pages/signup.html">signup</a>
+
+            <div class="cart-icon" id="cart-toggle">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-counter">0</span>
+            </div>
+
+            <button id="theme-toggle">
+                <i class="fas fa-adjust"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Cart Panel -->
+    <div class="cart-panel" id="cart-panel">
+        <button class="close-cart" id="close-cart">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <h2>Your Cart</h2>
+        <div id="cart-items">
+            <p class="empty">Cart is empty</p>
+        </div>
+
+        <div class="cart-total">
+            Total: Rs. <span id="total-amount">0</span>
+        </div>
+
+        <button id="checkout-btn" disabled>Checkout</button>
+    </div>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <h1>Living Room Tiles</h1>
+        <p>Elegant and premium tiles for stylish living rooms</p>
+    </section>
+
+    <!-- Tiles Grid -->
+    <main class="tiles-grid" id="tiles-grid"></main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 CERA. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /* ===============================
+           LIVING ROOM TILES DATA
+        ================================ */
+        const tiles = [
+            {
+                name: "Grey Ceramic Living Room Tile",
+                size: '24"x24"',
+                finish: "Matte",
+                price: 1200,
+                image: "../assets/images/Grey Ceramic Tile.jpg"
+            },
+            {
+                name: "White Glossy Living Tile",
+                size: '18"x18"',
+                finish: "Glossy",
+                price: 1500,
+                image: "../assets/images/White Glossy Tile.jpg"
+            },
+            {
+                name: "Marble Finish Living Tile",
+                size: '24"x48"',
+                finish: "Polished",
+                price: 2200,
+                image: "https://via.placeholder.com/400x300/E6E6FA/000000?text=Marble+Finish+Tile"
+            },
+            {
+                name: "Wood Texture Living Tile",
+                size: '8"x48"',
+                finish: "Wood Look",
+                price: 2000,
+                image: "https://via.placeholder.com/400x300/D2B48C/000000?text=Wood+Texture+Tile"
+            }
+        ];
+
+        let cart = [];
+
+        /* ===============================
+           SHOW TILES
+        ================================ */
+        function showTiles() {
+            const grid = document.getElementById("tiles-grid");
+            let html = "";
+
+            tiles.forEach((tile, index) => {
+                html += `
+                    <div class="tile-card">
+                        <div class="tile-image">
+                            <img src="${tile.image}" alt="${tile.name}">
+                        </div>
+                        <div class="tile-info">
+                            <h2>${tile.name}</h2>
+                            <p>Size: ${tile.size}</p>
+                            <p>Finish: ${tile.finish}</p>
+                            <p>Price: <strong>Rs. ${tile.price}</strong></p>
+
+                            <div class="buttons">
+                                <button class="add-to-cart" onclick="addToCart(${index})">
+                                    <i class="fas fa-cart-plus"></i> Add to Cart
+                                </button>
+                                <button class="buy-now" onclick="buyNow(${index})">
+                                    <i class="fas fa-bolt"></i> Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        /* ===============================
+           CART FUNCTIONS
+        ================================ */
+        function addToCart(index) {
+            cart.push(tiles[index]);
+            updateCart();
+            alert(tiles[index].name + " added to cart!");
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById("cart-items");
+            const counter = document.getElementById("cart-counter");
+            const totalAmount = document.getElementById("total-amount");
+            const checkoutBtn = document.getElementById("checkout-btn");
+
+            counter.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty">Cart is empty</p>';
+                totalAmount.textContent = 0;
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            let total = 0;
+            let html = "";
+
+            cart.forEach((item, i) => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <h4>${item.name}</h4>
+                        <p>Rs. ${item.price}</p>
+                        <button onclick="removeItem(${i})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                `;
+            });
+
+            cartItems.innerHTML = html;
+            totalAmount.textContent = total;
+            checkoutBtn.disabled = false;
+        }
+
+        function buyNow(index) {
+            addToCart(index);
+            document.getElementById("cart-panel").classList.add("open");
+            document.getElementById("cart-overlay").classList.add("active");
+        }
+
+        /* ===============================
+           EVENTS
+        ================================ */
+        document.getElementById("cart-toggle").onclick = () => {
+            document.getElementById("cart-panel").classList.toggle("open");
+            document.getElementById("cart-overlay").classList.toggle("active");
+        };
+
+        document.getElementById("close-cart").onclick = () => {
+            document.getElementById("cart-panel").classList.remove("open");
+            document.getElementById("cart-overlay").classList.remove("active");
+        };
+
+        document.getElementById("cart-overlay").onclick = () => {
+            document.getElementById("cart-panel").classList.remove("open");
+            document.getElementById("cart-overlay").classList.remove("active");
+        };
+
+        document.getElementById("checkout-btn").onclick = () => {
+            alert("Thank you for shopping with CERA!");
+            cart = [];
+            updateCart();
+            document.getElementById("cart-panel").classList.remove("open");
+            document.getElementById("cart-overlay").classList.remove("active");
+        };
+
+        document.getElementById("theme-toggle").onclick = () => {
+            document.body.classList.toggle("light-theme");
+        };
+
+        showTiles();
+    </script>
+
+</body>
+</html>

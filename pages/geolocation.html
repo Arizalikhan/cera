@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Nearest Store - CERA</title>
+    <link rel="stylesheet" href="../css/geolocation.css">
+</head>
+
+<body>
+    <header> <img src="assets/images/B.png" alt="" class="logo">
+        <nav> <a href="index.html" class="active">Home</a> <a href="pages/floor-tiles.html">Floor Tiles</a> <a
+                href="pages/special-tiles.html">Special Tiles</a> <a href="pages/compare.html">Compare</a> <a
+                href="pages/expert-corner.html">Expert Corner</a> <a href="pages/contact.html">Contact</a>
+            <div class="cart-icon" id="cart-toggle"> <i class="fas fa-shopping-cart"></i> <span
+                    id="cart-counter">0</span> </div> <button id="theme-toggle"><i class="fas fa-adjust"></i></button>
+        </nav>
+    </header>
+    <section class="geo-section">
+        <h1>Find Your Location</h1>
+        <button id="getLocationBtn">Detect My Location</button>
+        <p id="locationOutput"></p>
+    </section>
+
+    <script src="../js/geolocation.js"></script>
+</body>
+
+</html>

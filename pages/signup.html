@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Tiles Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/signup.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">TilesStore</div>
+        <nav>
+<a href="../index.html">Home</a>
+            <a href="/pages/bathroom-wall.html" class="active">Bathroom Tiles</a>
+            <a href="/pages/bedroom-tiles.html">Bedroom Tiles</a>
+            <a href="/pages/kitchen-wall.html">Kitchen Tiles</a>
+            <a href="/pages/outdoor-wall.html">outdoor Tiles</a>
+            <a href="/pages/livingroom.html">livingroom Tiles</a>
+            <a href="/pages/outdoor-wall.html">outdoor Tiles</a>
+            <a href="/pages/commercial-wall.html">commercial Tiles</a>
+            <a href="/pages/special-tiles.html">Special Tiles</a>
+            <a href="/comparision file (4)/comparision file/compare.html">Compare</a>
+            <a href="contact.html">Contact</a>
+            <a href="/pages/signup.html">signup</a>
+              <a href="/pages/signup.html">signup</a>
+        </nav>
+    </header>
+
+    <!-- Signup Container -->
+    <div class="signup-container">
+        <div class="signup-box">
+            <h2>Create Account</h2>
+            <p>Sign up to get started with TilesStore</p>
+
+            <form id="signupForm">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="firstName">First Name</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="firstName" placeholder="First name" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="lastName">Last Name</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="lastName" placeholder="Last name" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Create a password" required>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <span id="strengthText"></span>
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                </div>
+
+                <div class="terms-check">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="signup-btn">Create Account</button>
+
+                <div id="signupMsg"></div>
+            </form>
+
+            <div class="divider">
+                <span>or sign up with</span>
+            </div>
+
+            <div class="social-login">
+                <button class="social-btn">
+                    <i class="fab fa-google"></i>
+                    Google
+                </button>
+                <button class="social-btn">
+                    <i class="fab fa-facebook-f"></i>
+                    Facebook
+                </button>
+            </div>
+
+            <div class="login-link">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TilesStore. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const strengthFill = document.getElementById('strengthFill');
+        const strengthText = document.getElementById('strengthText');
+
+        // Password strength checker
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[^a-zA-Z0-9]/)) strength++;
+
+            strengthFill.className = 'strength-fill';
+            
+            if (strength <= 1) {
+                strengthFill.classList.add('weak');
+                strengthText.textContent = 'Weak password';
+                strengthText.style.color = '#ff4757';
+            } else if (strength === 2 || strength === 3) {
+                strengthFill.classList.add('medium');
+                strengthText.textContent = 'Medium password';
+                strengthText.style.color = '#ffa500';
+            } else {
+                strengthFill.classList.add('strong');
+                strengthText.textContent = 'Strong password';
+                strengthText.style.color = '#00ff7f';
+            }
+        });
+
+        // Form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            const msgEl = document.getElementById('signupMsg');
+
+            // Validation
+            if (!terms) {
+                msgEl.textContent = 'Please agree to Terms & Conditions';
+                msgEl.className = 'error';
+                msgEl.style.display = 'block';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                msgEl.textContent = 'Passwords do not match';
+                msgEl.className = 'error';
+                msgEl.style.display = 'block';
+                return;
+            }
+
+            if (password.length < 8) {
+                msgEl.textContent = 'Password must be at least 8 characters';
+                msgEl.className = 'error';
+                msgEl.style.display = 'block';
+                return;
+            }
+
+            // Success
+            msgEl.textContent = 'Account created successfully! Redirecting...';
+            msgEl.className = 'success';
+            msgEl.style.display = 'block';
+            
+            setTimeout(() => {
+                // window.location.href = 'login.html';
+                console.log('Account created for:', firstName, lastName, email);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

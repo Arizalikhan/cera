@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CERA Tiles - Home</title>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="/css/card.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+
+
+
+    <!-- Header / Navbar -->
+     <header>
+        <img src="../assets/images/B.png" alt="CERA Logo" class="logo">
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="/pages/bathroom-wall.html" class="active">Bathroom Tiles</a>
+            <a href="/pages/bedroom-tiles.html">Bedroom Tiles</a>
+            <a href="/pages/kitchen-wall.html">Kitchen Tiles</a>
+            <a href="/pages/outdoor-wall.html">outdoor Tiles</a>
+            <a href="/pages/livingroom.html">livingroom Tiles</a>
+            <a href="/pages/outdoor-wall.html">outdoor Tiles</a>
+            <a href="/pages/commercial-wall.html">commercial Tiles</a>
+            <a href="/pages/special-tiles.html">Special Tiles</a>
+            <a href="/comparision file (4)/comparision file/compare.html">Compare</a>
+            <a href="contact.html">Contact</a>
+            <a href="/pages/signup.html">signup</a>
+            <div class="cart-icon" id="cart-toggle">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-counter">0</span>
+            </div>
+            <button id="theme-toggle"><i class="fas fa-adjust"></i></button>
+        </nav>
+    </header>
+    <img src="assets/images/Neutral Elegant Minimalist Interior Zoom Virtual Background.png" alt="" class="image-1">
+
+    <!-- Right-Side Cart Panel -->
+    <div class="cart-panel" id="cart-panel">
+        <h2>Your Cart</h2>
+        <div id="cart-items">
+            <p class="empty">Cart is empty</p>
+        </div> <button id="checkout-btn">Checkout</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Tiles for Your Home & Office</h1>
+            <p>Stylish, durable, and perfect for every space</p> <a href="pages/floor-tiles.html" class="btn">Explore
+                Tiles</a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2>Our Categories</h2>
+        <div class="category-cards"> <a href="pages/wall-tiles.html" class="category-card"> <img
+                    src="assets/images/red-marble-tile-min-800x800.jpg" alt="Wall Tiles">
+                <h3>Wall Tiles</h3>
+            </a> <a href="pages/floor-tiles.html" class="category-card"> <img src="assets/images/3d-tiles-for-floor-with-floral-designs.avif"
+                    alt="Floor Tiles">
+                <h3>Floor Tiles</h3>
+            </a> <a href="pages/special-tiles.html" class="category-card"> <img src="assets/images/Untitled design.png"
+                    alt="Special Tiles">
+                <h3>Special Tiles</h3>
+            </a> </div>
+    </section>
+
+
+
+    <!-- Featured Products -->
+    <section class="featured-tiles">
+        <h2>Featured Tiles</h2>
+        <div class="tiles-grid">
+            <div class="tile-card">
+                <div class="tile-image"><img src="assets/images/Beige Floor Tile 1.jpg" alt="Beige Floor Tile"></div>
+                <div class="tile-info">
+                    <h2>Beige Floor Tile</h2>
+                    <p>Size: 24"x24"</p>
+                    <p>Price: <strong>Rs. 1,700</strong></p>
+                    <div class="buttons"> <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to
+                            Cart</button> <button class="buy-now"><i class="fas fa-bolt"></i> Buy Now</button> </div>
+                </div>
+            </div>
+            <div class="tile-card">
+                <div class="tile-image"><img src="assets/images/Patterned Tile.jpg" alt="Patterned Tile"></div>
+                <div class="tile-info">
+                    <h2>Patterned Tile</h2>
+                    <p>Size: 12"x12"</p>
+                    <p>Price: <strong>Rs. 2,500</strong></p>
+                    <div class="buttons"> <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to
+                            Cart</button> <button class="buy-now"><i class="fas fa-bolt"></i> Buy Now</button> </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extra Section: Tiles Calculator & Geolocation -->
+    <section class="tools-section">
+        <h2>Quick Tools</h2>
+        <div class="tools-buttons"> <a href="pages/calculator.html" class="tool-btn"><i class="fas fa-calculator"></i>
+                Tiles Calculator</a> <button id="geoBtn" class="tool-btn"><i class="fas fa-map-marker-alt"></i> Detect
+                My Location</button>
+            <p id="geoOutput"></p>
+        </div>
+    </section>
+    <section class="bottom-bg"></section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 CERA. All rights reserved.</p>
+    </footer>
+    <script src="js/home.js"></script>
+    <script> // Theme Toggle const themeToggle = document.getElementById('theme-toggle'); themeToggle.addEventListener('click', () => { document.body.classList.toggle('dark-theme'); document.body.classList.toggle('light-theme'); }); // Geolocation Output const geoBtn = document.getElementById('geoBtn'); const geoOutput = document.getElementById('geoOutput'); geoBtn.addEventListener('click', () => { if (navigator.geolocation) { navigator.geolocation.getCurrentPosition( pos => { const lat = pos.coords.latitude.toFixed(4); const lon = pos.coords.longitude.toFixed(4); geoOutput.textContent = Your Location: Latitude ${lat}, Longitude ${lon}; }, err => { geoOutput.textContent = "Unable to get location or permission denied."; } ); } else { geoOutput.textContent = "Geolocation not supported by your browser."; } }); </script>
+</body>
+
+</html>

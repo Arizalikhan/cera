@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outdoor Wall Tiles - CERA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/card.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <img src="../assets/images/B.png" alt="CERA Logo" class="logo">
+        <nav>
+       <a href="../index.html">Home</a>
+            <a href="/pages/bathroom-wall.html" class="active">Bathroom Tiles</a>
+            <a href="/pages/bedroom-tiles.html">Bedroom Tiles</a>
+            <a href="/pages/kitchen-wall.html">Kitchen Tiles</a>
+            <a href="/pages/outdoor-wall.html">outdoor Tiles</a>
+            <a href="/pages/livingroom.html">livingroom Tiles</a>
+            <a href="/pages/outdoor-wall.html">outdoor Tiles</a>
+            <a href="/pages/commercial-wall.html">commercial Tiles</a>
+            <a href="/pages/special-tiles.html">Special Tiles</a>
+            <a href="/comparision file (4)/comparision file/compare.html">Compare</a>
+            <a href="contact.html">Contact</a>
+            <a href="/pages/signup.html">signup</a>
+            <button id="download-catalog">
+                <i class="fas fa-download"></i> Download Catalog
+            </button>
+
+            <div class="cart-icon" id="cart-toggle">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-counter">0</span>
+            </div>
+
+            <button id="theme-toggle">
+                <i class="fas fa-adjust"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Cart Panel -->
+    <div class="cart-panel" id="cart-panel">
+        <button class="close-cart" id="close-cart">
+            <i class="fas fa-times"></i>
+        </button>
+        <h2>Your Cart</h2>
+
+        <div id="cart-items">
+            <p class="empty">Cart is empty</p>
+        </div>
+
+        <div id="cart-total">
+            Total: Rs. <span id="total-amount">0</span>
+        </div>
+
+        <button id="checkout-btn" disabled>Checkout</button>
+    </div>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <h1>Outdoor Wall Tiles</h1>
+        <p>Strong and weather-resistant tiles for outdoor areas</p>
+    </section>
+
+    <!-- Tiles Grid -->
+    <main class="tiles-grid" id="tiles-grid"></main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 CERA. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /* ===============================
+           OUTDOOR TILES DATA
+        ================================ */
+
+        const tiles = [
+            { name: "Outdoor Stone Tile", size: '12"x12"', finish: "Matte", price: 1300, image: "https://via.placeholder.com/400x300/808080/ffffff?text=Outdoor+Stone" },
+            { name: "Grey Outdoor Tile", size: '18"x18"', finish: "Anti-Slip", price: 1500, image: "https://via.placeholder.com/400x300/696969/ffffff?text=Grey+Outdoor+Tile" },
+            { name: "Outdoor Ceramic Tile", size: '10"x20"', finish: "Matte", price: 1400, image: "https://via.placeholder.com/400x300/778899/ffffff?text=Outdoor+Ceramic" },
+            { name: "Brick Style Outdoor Tile", size: '3"x6"', finish: "Rustic", price: 1150, image: "https://via.placeholder.com/400x300/B22222/ffffff?text=Brick+Outdoor" },
+            { name: "Outdoor Pattern Tile", size: '12"x12"', finish: "Matte", price: 1450, image: "https://via.placeholder.com/400x300/2F4F4F/ffffff?text=Outdoor+Pattern" },
+            { name: "Outdoor Parking Tile", size: '16"x16"', finish: "Heavy Duty", price: 1600, image: "https://via.placeholder.com/400x300/555555/ffffff?text=Parking+Tile" }
+        ];
+
+        let cart = [];
+
+        /* ===============================
+           SHOW TILES
+        ================================ */
+        function showTiles() {
+            const grid = document.getElementById("tiles-grid");
+            let html = "";
+
+            tiles.forEach((tile, i) => {
+                html += `
+                    <div class="tile-card">
+                        <div class="tile-image">
+                            <img src="${tile.image}" alt="${tile.name}">
+                        </div>
+                        <div class="tile-info">
+                            <h2>${tile.name}</h2>
+                            <p>Size: ${tile.size}</p>
+                            <p>Finish: ${tile.finish}</p>
+                            <p>Price: <strong>Rs. ${tile.price}</strong></p>
+
+                            <div class="buttons">
+                                <button class="add-to-cart" onclick="addToCart(${i})">
+                                    <i class="fas fa-cart-plus"></i> Add to Cart
+                                </button>
+                                <button class="buy-now" onclick="buyNow(${i})">
+                                    <i class="fas fa-bolt"></i> Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        /* ===============================
+           CART FUNCTIONS
+        ================================ */
+        function addToCart(index) {
+            cart.push(tiles[index]);
+            updateCart();
+            alert(tiles[index].name + " added to cart!");
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartDiv = document.getElementById("cart-items");
+            const counter = document.getElementById("cart-counter");
+            const total = document.getElementById("total-amount");
+            const btn = document.getElementById("checkout-btn");
+
+            counter.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartDiv.innerHTML = '<p class="empty">Cart is empty</p>';
+                total.textContent = 0;
+                btn.disabled = true;
+                return;
+            }
+
+            let sum = 0;
+            let html = "";
+
+            cart.forEach((item, i) => {
+                sum += item.price;
+                html += `
+                    <div class="cart-item">
+                        <h4>${item.name}</h4>
+                        <p>Rs. ${item.price}</p>
+                        <button onclick="removeItem(${i})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                `;
+            });
+
+            cartDiv.innerHTML = html;
+            total.textContent = sum;
+            btn.disabled = false;
+        }
+
+        function buyNow(index) {
+            addToCart(index);
+            document.getElementById("cart-panel").classList.add("open");
+            document.getElementById("cart-overlay").classList.add("active");
+        }
+
+        /* ===============================
+           CATALOG DOWNLOAD
+        ================================ */
+        async function downloadCatalog() {
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+
+            canvas.width = 1200;
+            canvas.height = 200 + tiles.length * 300;
+
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#ff6b6b";
+            ctx.fillRect(0, 0, canvas.width, 150);
+
+            ctx.fillStyle = "#fff";
+            ctx.font = "bold 46px Poppins";
+            ctx.textAlign = "center";
+            ctx.fillText("CERA - Outdoor Wall Tiles", canvas.width / 2, 80);
+
+            let y = 180;
+
+            for (let tile of tiles) {
+                ctx.fillStyle = "#000";
+                ctx.font = "bold 32px Poppins";
+                ctx.textAlign = "left";
+                ctx.fillText(tile.name, 50, y);
+
+                ctx.font = "26px Poppins";
+                ctx.fillText(`Size: ${tile.size}`, 50, y + 40);
+                ctx.fillText(`Finish: ${tile.finish}`, 50, y + 80);
+                ctx.fillStyle = "#ff6b6b";
+                ctx.fillText(`Price: Rs. ${tile.price}`, 50, y + 120);
+
+                y += 250;
+            }
+
+            canvas.toBlob(blob => {
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = "CERA-Outdoor-Tiles-Catalog.png";
+                a.click();
+            });
+        }
+
+        /* ===============================
+           EVENTS
+        ================================ */
+        document.getElementById("download-catalog").onclick = downloadCatalog;
+
+        document.getElementById("cart-toggle").onclick = () => {
+            document.getElementById("cart-panel").classList.toggle("open");
+            document.getElementById("cart-overlay").classList.toggle("active");
+        };
+
+        document.getElementById("close-cart").onclick = () => {
+            document.getElementById("cart-panel").classList.remove("open");
+            document.getElementById("cart-overlay").classList.remove("active");
+        };
+
+        document.getElementById("cart-overlay").onclick = () => {
+            document.getElementById("cart-panel").classList.remove("open");
+            document.getElementById("cart-overlay").classList.remove("active");
+        };
+
+        document.getElementById("checkout-btn").onclick = () => {
+            alert("Thank you for shopping with CERA!");
+            cart = [];
+            updateCart();
+        };
+
+        document.getElementById("theme-toggle").onclick = () => {
+            document.body.classList.toggle("light-theme");
+        };
+
+        showTiles();
+    </script>
+
+</body>
+</html>

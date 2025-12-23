@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tile Comparisons</title>
+
+  <link href="bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Background Image + Blur + Overlay */
+    body {
+      background: url("marble.jpg") 
+      no-repeat center center/cover;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      backdrop-filter: blur(2px);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      z-index: -1;
+    }
+
+    .tile-box {
+      background: rgba(255, 255, 255, 0);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    img {
+      width: 150px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h2 class="text-center mb-4 text-white">Tile Comparison</h2>
+
+    <div class="row g-4">
+      <!-- Tile A -->
+      <div class="col-md-6">
+        <div class="tile-box">
+          <h4 class="text-center">Tile A</h4>
+
+          <select id="tileA" class="form-select" onchange="updateTile('A')">
+            <option value="">-- Select Tile --</option>
+            <option value="Ceramic">Ceramic</option>
+            <option value="Porcelain">Porcelain</option>
+            <option value="Vitrified">Vitrified</option>
+            <option value="Marble">Marble</option>
+            <option value="Granite">Granite</option>
+          </select>
+
+          <table class=" table-dark table table-bordered table-striped mt-3">
+            <tbody id="tableA"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tile B -->
+      <div class="col-md-6">
+        <div class="tile-box">
+          <h4 class="text-center">Tile B</h4>
+
+          <select id="tileB" class="form-select" onchange="updateTile('B')">
+            <option value="">-- Select Tile --</option>
+            <option value="Ceramic">Ceramic</option>
+            <option value="Porcelain">Porcelain</option>
+            <option value="Vitrified">Vitrified</option>
+            <option value="Marble">Marble</option>
+            <option value="Granite">Granite</option>
+          </select>
+
+          <table class=" table-dark table table-bordered table-striped mt-3">
+            <tbody id="tableB"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison -->
+    <div class="tile-box mt-4">
+      <h3 class=".text-success text-center">Comparison</h3>
+
+      <table class="table-dark table table-bordered table-striped">
+        <tbody id="compareTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const tiles = {
+      Ceramic: {
+        img: "Ceramic.webp",
+        strength: "Moderate",
+        water: "Medium",
+        durability: "5-7 years",
+        cost: "Low",
+        use: "Walls, low-traffic floors"
+      },
+      Porcelain: {
+        img: "Porcelain.webp",
+        strength: "High",
+        water: "High",
+        durability: "10-15 years",
+        cost: "Medium",
+        use: "Bathrooms, kitchens"
+      },
+      Vitrified: {
+        img: "Vitrified.webp",
+        strength: "Very High",
+        water: "Very High",
+        durability: "15-20 years",
+        cost: "Medium-High",
+        use: "Living room, office"
+      },
+      Marble: {
+        img: "Marble.jpg",
+        strength: "Moderate",
+        water: "Low",
+        durability: "10-25 years",
+        cost: "High",
+        use: "Luxury interiors"
+      },
+      Granite: {
+        img: "granite.jpg",
+        strength: "Very High",
+        water: "High",
+        durability: "20+ years",
+        cost: "High",
+        use: "Outdoor, kitchen tops"
+      }
+    };
+
+    function updateTile(type) {
+      let select = document.getElementById("tile" + type);
+      let value = select.value;
+      let box = document.getElementById("table" + type);
+
+      if (!value) {
+        box.innerHTML = "";
+        updateComparison();
+        return;
+      }
+
+      let t = tiles[value];
+
+      box.innerHTML = `
+        <tr><td colspan="2" class="text-center"><img src="${t.img}"></td></tr>
+        <tr><td>Strength</td><td>${t.strength}</td></tr>
+        <tr><td>Water Resistance</td><td>${t.water}</td></tr>
+        <tr><td>Durability</td><td>${t.durability}</td></tr>
+        <tr><td>Cost</td><td>${t.cost}</td></tr>
+        <tr><td>Best Use</td><td>${t.use}</td></tr>
+      `;
+
+      updateComparison();
+    }
+
+    function updateComparison() {
+      let A = document.getElementById("tileA").value;
+      let B = document.getElementById("tileB").value;
+      let comp = document.getElementById("compareTable");
+
+      if (!A || !B) {
+        comp.innerHTML = "";
+        return;
+      }
+
+      let t1 = tiles[A];
+      let t2 = tiles[B];
+
+      comp.innerHTML = `
+        <tr><td>Strength</td><td>${t1.strength}</td><td>${t2.strength}</td></tr>
+        <tr><td>Water Resistance</td><td>${t1.water}</td><td>${t2.water}</td></tr>
+        <tr><td>Durability</td><td>${t1.durability}</td><td>${t2.durability}</td></tr>
+        <tr><td>Cost</td><td>${t1.cost}</td><td>${t2.cost}</td></tr>
+        <tr><td>Best Use</td><td>${t1.use}</td><td>${t2.use}</td></tr>
+      `;
+    }
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floor Tiles - CERA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/card.css">
+
+</head>
+
+<body>
+    <!-- Header / Navbar -->
+    <header>
+        <img src="../assets/images/B.png" alt="CERA Logo" class="logo">
+        <nav>
+           <a href="../index.html">Home</a>
+            <a href="/pages/bathroom-wall.html" class="active">Bathroom Tiles</a>
+            <a href="/pages/bedroom-tiles.html">Bedroom Tiles</a>
+            <a href="/pages/kitchen-wall.html">Kitchen Tiles</a>
+            <a href="/pages/outdoor-wall.html">outdoor Tiles</a>
+            <a href="/pages/livingroom.html">livingroom Tiles</a>
+            <a href="/pages/outdoor-wall.html">outdoor Tiles</a>
+            <a href="/pages/commercial-wall.html">commercial Tiles</a>
+            <a href="/pages/special-tiles.html">Special Tiles</a>
+            <a href="/comparision file (4)/comparision file/compare.html">Compare</a>
+            <a href="contact.html">Contact</a>
+            <a href="/pages/signup.html">signup</a>
+            <button id="download-catalog">
+                <i class="fas fa-download"></i> Download Catalog
+            </button>
+            <div class="cart-icon" id="cart-toggle">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-counter">0</span>
+            </div>
+            <button id="theme-toggle"><i class="fas fa-adjust"></i></button>
+        </nav>
+    </header>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Right-Side Cart Panel -->
+    <div class="cart-panel" id="cart-panel">
+        <button class="close-cart" id="close-cart">
+            <i class="fas fa-times"></i>
+        </button>
+        <h2>Your Cart</h2>
+        <div id="cart-items">
+            <p class="empty">Cart is empty</p>
+        </div>
+        <div id="cart-total" style="margin: 20px 0; font-size: 1.2rem; font-weight: bold; color: #ff6b6b;">
+            Total: Rs. <span id="total-amount">0</span>
+        </div>
+        <button id="checkout-btn" disabled>Checkout</button>
+    </div>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <h1>Floor Tiles</h1>
+        <p>Premium floor tiles for all spaces</p>
+    </section>
+
+    <!-- Tiles Grid -->
+    <main class="tiles-grid" id="tiles-grid">
+        <!-- Cards will be added by JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 CERA. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Tiles data - Floor tiles array
+        const tiles = [
+            { name: "Beige Floor Tile", size: '24"x24"', finish: "Matte", price: 1700, image: "../assets/images/Beige Floor Tile 1.jpg" },
+            { name: "Grey Floor Tile", size: '18"x18"', finish: "Glossy", price: 2000, image: "../assets/images/Grey Floor Tile.jpg" },
+            { name: "Marble Floor Tile", size: '24"x24"', finish: "Polished", price: 2200, image: "https://via.placeholder.com/400x300/F5F5DC/000000?text=Marble+Floor+Tile" },
+            { name: "Wooden Floor Tile", size: '8"x48"', finish: "Matte", price: 1900, image: "https://via.placeholder.com/400x300/8B4513/ffffff?text=Wooden+Floor+Tile" },
+            { name: "Granite Floor Tile", size: '24"x24"', finish: "Polished", price: 2400, image: "https://via.placeholder.com/400x300/696969/ffffff?text=Granite+Floor+Tile" },
+            { name: "Porcelain Floor Tile", size: '12"x24"', finish: "Satin", price: 1800, image: "https://via.placeholder.com/400x300/E8E8E8/000000?text=Porcelain+Floor+Tile" }
+        ];
+
+        let cart = [];
+
+        // Add to cart
+        function addToCart(index) {
+            cart.push(tiles[index]);
+            updateCart();
+            alert(tiles[index].name + ' added to cart!');
+        }
+
+        // Update cart
+        function updateCart() {
+            const cartDiv = document.getElementById('cart-items');
+            const counter = document.getElementById('cart-counter');
+            const total = document.getElementById('total-amount');
+            const btn = document.getElementById('checkout-btn');
+
+            counter.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartDiv.innerHTML = '<p class="empty">Cart is empty</p>';
+                btn.disabled = true;
+                total.textContent = '0';
+                return;
+            }
+
+            let html = '';
+            let sum = 0;
+
+            for (let i = 0; i < cart.length; i++) {
+                html += `
+                    <div class="cart-item">
+                        <h4>${cart[i].name}</h4>
+                        <p>Price: Rs. ${cart[i].price}</p>
+                        <button class="remove-item" onclick="removeItem(${i})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                `;
+                sum += cart[i].price;
+            }
+
+            cartDiv.innerHTML = html;
+            total.textContent = sum;
+            btn.disabled = false;
+        }
+
+        // Remove item
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Buy now
+        function buyNow(index) {
+            addToCart(index);
+            document.getElementById('cart-panel').classList.add('open');
+            document.getElementById('cart-overlay').classList.add('active');
+        }
+
+        // Download catalog function with images
+        async function downloadCatalog() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size (A4 proportions)
+            canvas.width = 1200;
+            const itemHeight = 350;
+            const headerHeight = 150;
+            const footerHeight = 80;
+            canvas.height = headerHeight + (tiles.length * itemHeight) + footerHeight;
+            
+            // Background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Header
+            ctx.fillStyle = '#ff6b6b';
+            ctx.fillRect(0, 0, canvas.width, headerHeight);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 48px Poppins, Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('CERA - Floor Tiles', canvas.width / 2, 70);
+            ctx.font = '24px Poppins, Arial';
+            ctx.fillText('Premium Floor Tiles Catalog 2025', canvas.width / 2, 110);
+            
+            let currentY = headerHeight;
+            
+            // Load and draw each tile
+            for (let i = 0; i < tiles.length; i++) {
+                const tile = tiles[i];
+                
+                // Alternating background
+                ctx.fillStyle = i % 2 === 0 ? '#f9f9f9' : '#ffffff';
+                ctx.fillRect(0, currentY, canvas.width, itemHeight);
+                
+                // Draw border
+                ctx.strokeStyle = '#e0e0e0';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(0, currentY, canvas.width, itemHeight);
+                
+                // Load and draw image
+                try {
+                    const img = new Image();
+                    img.crossOrigin = 'anonymous';
+                    await new Promise((resolve, reject) => {
+                        img.onload = resolve;
+                        img.onerror = reject;
+                        img.src = tile.image;
+                    });
+                    
+                    ctx.drawImage(img, 50, currentY + 25, 300, 300);
+                } catch (e) {
+                    // If image fails to load, draw placeholder
+                    ctx.fillStyle = '#e0e0e0';
+                    ctx.fillRect(50, currentY + 25, 300, 300);
+                    ctx.fillStyle = '#999';
+                    ctx.font = '20px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Image', 200, currentY + 175);
+                }
+                
+                // Draw tile details
+                ctx.fillStyle = '#222';
+                ctx.font = 'bold 36px Poppins, Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(tile.name, 400, currentY + 80);
+                
+                ctx.font = '28px Poppins, Arial';
+                ctx.fillStyle = '#555';
+                ctx.fillText(`Size: ${tile.size}`, 400, currentY + 140);
+                ctx.fillText(`Finish: ${tile.finish}`, 400, currentY + 190);
+                
+                ctx.font = 'bold 32px Poppins, Arial';
+                ctx.fillStyle = '#ff6b6b';
+                ctx.fillText(`Price: Rs. ${tile.price}`, 400, currentY + 250);
+                
+                // Item number
+                ctx.fillStyle = '#ff6b6b';
+                ctx.font = 'bold 48px Poppins, Arial';
+                ctx.textAlign = 'right';
+                ctx.fillText(`#${i + 1}`, canvas.width - 50, currentY + 80);
+                
+                currentY += itemHeight;
+            }
+            
+            // Footer
+            ctx.fillStyle = '#1e1e1e';
+            ctx.fillRect(0, currentY, canvas.width, footerHeight);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '22px Poppins, Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Contact: +92-XXX-XXXXXXX | sales@cera.com', canvas.width / 2, currentY + 35);
+            ctx.fillText('© 2025 CERA. All rights reserved.', canvas.width / 2, currentY + 65);
+            
+            // Download
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'CERA-Floor-Tiles-Catalog.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        // Show all tiles
+        function showTiles() {
+            const grid = document.getElementById('tiles-grid');
+            let html = '';
+
+            for (let i = 0; i < tiles.length; i++) {
+                html += `
+                    <div class="tile-card">
+                        <div class="tile-image">
+                            <img src="${tiles[i].image}" alt="${tiles[i].name}">
+                        </div>
+                        <div class="tile-info">
+                            <h2>${tiles[i].name}</h2>
+                            <p>Size: ${tiles[i].size}</p>
+                            <p>Finish: ${tiles[i].finish}</p>
+                            <p>Price: <strong>Rs. ${tiles[i].price}</strong></p>
+                            <div class="buttons">
+                                <button class="add-to-cart" onclick="addToCart(${i})">
+                                    <i class="fas fa-cart-plus"></i> Add to Cart
+                                </button>
+                                <button class="buy-now" onclick="buyNow(${i})">
+                                    <i class="fas fa-bolt"></i> Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
+        }
+
+        // Download catalog button event
+        document.getElementById('download-catalog').onclick = downloadCatalog;
+
+        // Cart toggle
+        document.getElementById('cart-toggle').onclick = function() {
+            document.getElementById('cart-panel').classList.toggle('open');
+            document.getElementById('cart-overlay').classList.toggle('active');
+        };
+
+        // Close cart button
+        document.getElementById('close-cart').onclick = function() {
+            document.getElementById('cart-panel').classList.remove('open');
+            document.getElementById('cart-overlay').classList.remove('active');
+        };
+
+        // Close cart when clicking overlay
+        document.getElementById('cart-overlay').onclick = function() {
+            document.getElementById('cart-panel').classList.remove('open');
+            document.getElementById('cart-overlay').classList.remove('active');
+        };
+
+        // Checkout
+        document.getElementById('checkout-btn').onclick = function() {
+            alert('Total: Rs. ' + document.getElementById('total-amount').textContent + '\n\nThank you for shopping with CERA!');
+            cart = [];
+            updateCart();
+            document.getElementById('cart-panel').classList.remove('open');
+            document.getElementById('cart-overlay').classList.remove('active');
+        };
+
+        // Theme toggle
+        document.getElementById('theme-toggle').onclick = function() {
+            document.body.classList.toggle('light-theme');
+        };
+
+        // Load tiles on page load
+        showTiles();
+    </script>
+</body>
+
+</html>

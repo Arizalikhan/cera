@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiles Calculator - CERA</title>
+    <link rel="stylesheet" href="../css/calculator.css">
+</head>
+<body>
+    <header> <img src="assets/images/B.png" alt="" class="logo">
+        <nav> <a href="index.html" class="active">Home</a> <a href="pages/floor-tiles.html">Floor Tiles</a> <a
+                href="pages/special-tiles.html">Special Tiles</a> <a href="pages/compare.html">Compare</a> <a
+                href="pages/expert-corner.html">Expert Corner</a> <a href="pages/contact.html">Contact</a>
+            <div class="cart-icon" id="cart-toggle"> <i class="fas fa-shopping-cart"></i> <span
+                    id="cart-counter">0</span> </div> <button id="theme-toggle"><i class="fas fa-adjust"></i></button>
+        </nav>
+    </header>
+
+    <section class="calculator-section">
+        <h1>Tiles Calculator</h1>
+        <form id="tilesCalculator">
+            <label for="length">Room Length (ft)</label>
+            <input type="number" id="length" required>
+
+            <label for="width">Room Width (ft)</label>
+            <input type="number" id="width" required>
+
+            <label for="tileSize">Tile Size (inches)</label>
+            <select id="tileSize">
+                <option value="12">12"x12"</option>
+                <option value="18">18"x18"</option>
+                <option value="24">24"x24"</option>
+            </select>
+
+            <label for="price">Price per Tile (Rs)</label>
+            <input type="number" id="price" required>
+
+            <button type="submit">Calculate</button>
+        </form>
+
+        <div id="result"></div>
+    </section>
+
+    <script src="../js/calculator.js"></script>
+</body>
+</html>
